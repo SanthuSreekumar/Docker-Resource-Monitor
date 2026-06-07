@@ -1,5 +1,6 @@
 import os
 import time
+import shutil
 
 def clear_screen():
     os.system("clear")
@@ -55,6 +56,11 @@ def get_ram_usage():
     used_ram_gb = used_ram/(1024*1024)
     return round(ram_usage,2), round(total_ram_gb,2), round(used_ram_gb,2)
 
+def get_disk_usage():
+    total, used,_ = shutil.disk_usage("/")
+    disk_usage=(used/total)*100
+    return round(disk_usage,2)
+
 def make_bar(usage):
     length=10
     filled= int((usage/100)*10)
@@ -71,13 +77,14 @@ def get_status(usage):
 
 while True:
     cpu= get_cpu_usage()
-    ram, total_ram_gb, used_ram_gb= get_ram_usage()
+    ram, total_ram_gb, used_ram_gb = get_ram_usage()
+    disk= get_disk_usage()
     clear_screen()
 
     print("SYSTEM METRICS MONITOR")
-    print("=" * 30)
+    print("=" * 40)
     print(f"CPU   {make_bar(cpu)} {cpu}% {get_status(cpu)} \n")
-    print(f"RAM   {make_bar(ram)} {ram}% ({used_ram_gb} GB/{total_ram_gb} GB) {get_status(ram)}")
+    print(f"RAM   {make_bar(ram)} {ram}% ({used_ram_gb} GB/{total_ram_gb} GB) {get_status(ram)} \n")
+    print(f"DISK  {make_bar(disk)} {disk}%  {get_status(disk)}")
 
     time.sleep(2)
-
