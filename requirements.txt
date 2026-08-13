@@ -1,0 +1,3 @@
+Flask
+psycopg2-binary             #lets your Python/Flask application communicate with PostgreSQL.
+

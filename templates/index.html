@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Docker Resource Monitor</title>
+
+    <!-- Refresh the page every 5 seconds -->
+    <meta http-equiv="refresh" content="5">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+        }
+
+        h1 {
+            margin-bottom: 30px;
+        }
+
+        .metric {
+            margin-bottom: 20px;
+        }
+
+        .value {
+            font-size: 24px;
+        }
+
+        table {
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th, td {
+            padding: 8px 15px;
+            border: 1px solid #ccc;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Docker Resource Monitor</h1>
+
+    <!-- Current CPU usage -->
+    <div class="metric">
+        <strong>CPU Usage</strong>
+        <div class="value">{{ cpu }}% - {{ cpu_status }}</div>
+    </div>
+
+    <!-- Current RAM usage -->
+    <div class="metric">
+        <strong>RAM Usage</strong>
+        <div class="value">{{ ram }}% - {{ ram_status }}</div>
+    </div>
+
+    <!-- Current Disk usage -->
+    <div class="metric">
+        <strong>Disk Usage</strong>
+        <div class="value">{{ disk }}% - {{ disk_status }}</div>
+    </div>
+
+    <p>Last updated: {{ timestamp }}</p>
+
+
+    <h2>Recent Readings</h2>
+
+    <table>
+        <tr>
+            <th>Time</th>
+            <th>CPU</th>
+            <th>RAM</th>
+            <th>Disk</th>
+        </tr>
+
+        {% for row in history %}
+        <tr>
+            <td>{{ row[3] }}</td>
+            <td>{{ row[0] }}%</td>
+            <td>{{ row[1] }}%</td>
+            <td>{{ row[2] }}%</td>
+        </tr>
+        {% endfor %}
+
+    </table>
+
+</body>
+</html>

@@ -1,0 +1,22 @@
+services:                         #The following sections are the containers/services that make up my application.
+  db:                                   #We're naming this service db because it will be our database container
+    image: postgres:16            #Docker will use the official PostgreSQL 16 image to create the database container.
+    environment:
+      POSTGRES_USER: admin        #Create a database user named admin.
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: resource_monitor    #create database name resource monitor
+    volumes:                                  #data isnt lost when deleted
+      - postgres_data:/var/lib/postgresql/data   #location where db files stored. is universal
+
+  web:                                      # Our Flask application container.
+    build: .
+    ports:
+      -  "5000:5000"
+
+    pid: host                                        #view host process instead of isolated process
+
+    depends_on:
+      -  db
+
+volumes:
+  postgres_data:
